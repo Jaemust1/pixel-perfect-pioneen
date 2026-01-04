@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 220 13% 13%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 13% 13%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 13% 13%;
+
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 13% 13%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 221 83% 53%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 221 83% 53%;
+
+    --radius: 0.5rem;
+
+    /* Custom design tokens */
+    --badge-bg: 221 91% 96%;
+    --badge-text: 221 83% 53%;
+    --section-bg: 220 20% 97%;
+    --star-gold: 45 93% 47%;
+    --placeholder-bg: 220 14% 90%;
+  }
+
+  .dark {
+    --background: 220 13% 13%;
+    --foreground: 0 0% 100%;
+    --card: 220 13% 18%;
+    --card-foreground: 0 0% 100%;
+    --popover: 220 13% 18%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 13% 23%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 220 13% 23%;
+    --muted-foreground: 220 9% 65%;
+    --accent: 221 83% 53%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 23%;
+    --input: 220 13% 23%;
+    --ring: 221 83% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .badge-ai {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium;
+    background: hsl(var(--badge-bg));
+    color: hsl(var(--badge-text));
+  }
+
+  .section-gray {
+    background: hsl(var(--section-bg));
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-200;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .btn-primary:hover {
+    background: hsl(221 83% 48%);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-200 border-2;
+    border-color: hsl(var(--foreground));
+    color: hsl(var(--foreground));
+    background: transparent;
+  }
+
+  .btn-outline:hover {
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+  }
+
+  .nav-link {
+    @apply px-4 py-2 text-sm font-medium rounded-full transition-colors duration-200;
+    color: hsl(var(--foreground));
+  }
+
+  .nav-link:hover {
+    background: hsl(var(--muted));
+  }
+
+  .nav-link.active {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .phase-badge {
+    @apply px-3 py-1 rounded-full text-xs font-semibold;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .star-rating {
+    color: hsl(var(--star-gold));
+  }
+
+  .cta-gradient {
+    background: linear-gradient(135deg, hsl(221 83% 53%) 0%, hsl(221 83% 45%) 100%);
+  }
+
+  .card-placeholder {
+    @apply rounded-2xl;
+    background: hsl(var(--placeholder-bg));
+  }
+
+  .insight-card {
+    @apply rounded-2xl overflow-hidden cursor-pointer transition-transform duration-300;
+  }
+
+  .insight-card:hover {
+    transform: scale(1.02);
+  }
+}
